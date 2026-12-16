@@ -79,7 +79,8 @@ public class ItemProductModel : ProductModel, IItemProductModel
 #pragma warning disable CS0618
         CombatPoint = tradableItem is TradableMaterial
             ? 0
-            : CPHelper.GetCP((INonFungibleItem)tradableItem, costumeStatSheet);
+            : (int)Math.Min(int.MaxValue,
+                CPHelper.GetCP((INonFungibleItem)tradableItem, costumeStatSheet));
 #pragma warning restore CS0618
         UnitPrice = Price / Quantity;
         switch (tradableItem)
