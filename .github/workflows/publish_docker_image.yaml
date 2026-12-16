@@ -41,7 +41,7 @@ jobs:
           docker push $DOCKER_REPO:git-${{ github.sha }}-arm64v8
       - name: merge-manifest-and-push
         run: |
-          docker manifest create $DOCKER_REPO:git-${{ github.sha }} \
-            --amend $DOCKER_REPO:git-${{ github.sha }}-amd64 \
-            --amend $DOCKER_REPO:git-${{ github.sha }}-arm64v8
-          docker manifest push $DOCKER_REPO:git-${{ github.sha }}
+          docker buildx imagetools create \
+            -t $DOCKER_REPO:git-${{ github.sha }} \
+            $DOCKER_REPO:git-${{ github.sha }}-amd64 \
+            $DOCKER_REPO:git-${{ github.sha }}-arm64v8
